@@ -1,0 +1,20 @@
+---
+description: WorkBench 表单走 AntD Form；新增/修改查询表单、Modal 编辑表单、校验规则或提交逻辑时遵循 form-antd skill。
+globs: src/pages/**,src/components/**,src/apis/**/types.ts
+alwaysApply: false
+---
+
+# AntD 表单与校验
+
+写或改任何 `Form` / `Form.Item` 前：
+
+1. **先读并遵守**项目 Skill：`.cursor/skills/form-antd/SKILL.md`
+2. **先判断表单类型**：查询表单交给 `useAntdTable`（不写 `onFinish`）；编辑表单自己接管（`validateFields`）
+3. 打开 Modal 编辑前先 `resetFields()` 再 `setFieldsValue()`，且 Modal 必须 `destroyOnHidden`
+4. `validateFields()` 必须 `try/catch`，`catch` 里只 `return`，不弹 toast
+5. 校验只写 `rules`，提交处不做 `if (!values.x)`
+6. 错误只出现一次：字段级红字 / 请求级 `onError` toast，不重复
+7. `Switch` 绑枚举用 `getValueProps` + `getValueFromEvent`；`Form.useForm<XxxForm>()` 不用实体类型
+8. 提交按钮必须有 `loading` / `confirmLoading`
+
+接口写法以 `api-request` 为准；目录结构以 `module-file-layout` 为准；本仓取值见 `.cursor/skills/form-antd/reference.md`。
