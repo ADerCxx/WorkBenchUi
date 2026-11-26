@@ -32,8 +32,7 @@
 | `/blank` | `BlankLayout` | BlankPlaceholder（index） | 占位页 |
 | `*`（根级） | — | NotFound | 安全网，理论上不可达 |
 
-> 历史记录：`src/layouts/WorkbenchLayout/` 曾存在但从未被路由引用（死代码），已于 2026-11-05 删除。
-> 工作台布局就是 `BlankLayout`，不需要额外的工作台专用布局。
+> 工作台布局即 `BlankLayout`，无需额外的工作台专用布局。
 
 ## 文件清单（本 skill 改造后的落盘）
 

@@ -18,4 +18,4 @@
 | 页面入口文件夹 | `src/pages/Workbench/index.tsx` |
 | 组件模块（入口 + Props） | `src/pages/Workbench/components/CatalogTree/{index.tsx,types.ts}` |
 | 自定义 hook（入口 + types） | `src/hooks/useAnalysisStream/{index.ts,types.ts}` |
-| 同结构参考 | `WorkbenchHeader/`、`RawPreview/` |
+| 同结构参考 | `WorkbenchHeader/` |

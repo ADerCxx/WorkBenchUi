@@ -41,6 +41,8 @@
 | --- | --- |
 | `src/components/MarkdownPreview/parseFrontmatter.ts` | `.../__tests__/parseFrontmatter.test.ts` |
 | `src/apis/qoderSessions/conversation/parseSseData.ts` | `.../__tests__/parseSseData.test.ts` |
+| `src/apis/skills/categoryLabel.ts` | `.../__tests__/categoryLabel.test.ts` |
+| `src/apis/skills/filterDocs.ts` | `.../__tests__/filterDocs.test.ts` |
 | `src/pages/Workbench/scan/buildTree.ts` | `.../scan/__tests__/buildTree.test.ts` |
 | `src/pages/Workbench/scan/whitelistMatch.ts` | `.../scan/__tests__/whitelistMatch.test.ts` |
 | `src/pages/Workbench/components/AnalysisPanel/fileNameFromPath.ts` | `.../__tests__/fileNameFromPath.test.ts` |
