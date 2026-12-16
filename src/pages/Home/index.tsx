@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import DeskPet from './components/DeskPet';
 import styles from './index.less';
 
 const DEMO_SRC = `${import.meta.env.BASE_URL}demo/ysVideo.mp4`;
@@ -67,6 +68,7 @@ function Home() {
           />
         ) : null}
       </div>
+      <DeskPet />
     </div>
   );
 }

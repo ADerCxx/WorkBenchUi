@@ -382,6 +382,12 @@ git commit -m "feat: 首页改为 fabric 落地页 Hero 与空媒体区"
 ## 修订记录
 
 - 2026-08-04：已按方案 A（导航靠左）实现 MainLayout + Home 落地页
+- 2026-12-14：首页右下角桌宠。新增 `src/pages/Home/components/DeskPet/`。像素画面在 `public/desk-pet/still.png`，组件直接显示这张图，不再套 WebGL iframe。Hero、CTA、顶栏不改。窄屏或矮窗口缩到 96×128。
+- 2026-12-15：桌宠改用 `public/desk-pet/xiaozhi.png`（96×96 透明底）。桌面 3 倍、窄屏 2 倍，呼吸上移 1 个源像素。
+- 2026-12-15：桌宠显示从 3 倍改为 2 倍（192×192）。
+- 2026-12-15：桌宠改为 `public/desk-pet/xiaozhi-sheet.png`（6 帧 576×96）。`DeskPet` 按 HTML 时间轴切帧，点击弹跳并冒火花。Hero、CTA、顶栏不改。
+- 2026-12-15：去掉桌宠呼吸位移（`.anchor` 不再做上下平移）。待机切帧和点击弹跳保留。
+- 2026-12-16：`public/desk-pet` 只留 `xiaozhi-sheet.png`。删除 `still.png`、`xiaozhi.png` 以及 `index.html`、`main.js`、`engine/` 等未接入首页的文件。
 ```
 
 - [x] **Step 2: 勾选本 plan 中已完成的 Task 1–3 步骤**

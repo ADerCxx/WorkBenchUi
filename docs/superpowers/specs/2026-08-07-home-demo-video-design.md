@@ -103,3 +103,4 @@ Home
 - 2026-08-07：初稿 — 方案 1（原生 video + 现有媒体区 + onError 占位）
 - 2026-08-07：按 plan 实现 — Home 原生 video + onError 占位 + reduced-motion
 - 2026-08-07：成片改为 `ysVideo.mp4`；禁悬停交互（pointer-events / PiP / media controls）
+- 2026-12-14：媒体区之外，视口右下角增加织物桌宠；不改视频播放、Hero 和顶栏。见落地页 design 的「桌宠」节。

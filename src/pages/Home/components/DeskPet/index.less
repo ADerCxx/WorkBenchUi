@@ -1,0 +1,197 @@
+.anchor {
+  --pixel: 2px;
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+  z-index: 20;
+  width: calc(96 * var(--pixel));
+  height: calc(96 * var(--pixel));
+}
+
+.pet {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(576 * var(--pixel)) calc(96 * var(--pixel));
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+  filter: drop-shadow(
+    0 calc(2 * var(--pixel)) calc(3 * var(--pixel)) rgba(30, 20, 35, 0.22)
+  );
+  animation: act 12s steps(1, end) infinite;
+}
+
+.pet:focus-visible {
+  outline: 2px solid var(--accent, #1677ff);
+  outline-offset: calc(1 * var(--pixel));
+}
+
+/* poke 必须连着 act 写，否则简写会把待机切帧盖掉 */
+.poke {
+  animation:
+    act 12s steps(1, end) infinite,
+    poke 0.42s steps(1, end) 1;
+}
+
+.spark {
+  position: absolute;
+  width: calc(2 * var(--pixel));
+  height: calc(2 * var(--pixel));
+  background: #f3e5c3;
+  pointer-events: none;
+  animation: spark 0.55s steps(4, end) forwards;
+}
+
+/* 眨眼 -96、抖耳 -288、甩尾 -192 / -384、开心 -480，动作后回到静止帧 */
+@keyframes act {
+  0%,
+  7% {
+    background-position: 0 0;
+  }
+
+  8%,
+  10% {
+    background-position: calc(-96 * var(--pixel)) 0;
+  }
+
+  11%,
+  18% {
+    background-position: 0 0;
+  }
+
+  19%,
+  22% {
+    background-position: calc(-288 * var(--pixel)) 0;
+  }
+
+  23%,
+  25% {
+    background-position: 0 0;
+  }
+
+  26%,
+  29% {
+    background-position: calc(-384 * var(--pixel)) 0;
+  }
+
+  30%,
+  37% {
+    background-position: 0 0;
+  }
+
+  38%,
+  41% {
+    background-position: calc(-192 * var(--pixel)) 0;
+  }
+
+  42%,
+  50% {
+    background-position: 0 0;
+  }
+
+  51%,
+  53% {
+    background-position: calc(-96 * var(--pixel)) 0;
+  }
+
+  54%,
+  60% {
+    background-position: 0 0;
+  }
+
+  61%,
+  65% {
+    background-position: calc(-480 * var(--pixel)) 0;
+  }
+
+  66%,
+  73% {
+    background-position: 0 0;
+  }
+
+  74%,
+  77% {
+    background-position: calc(-288 * var(--pixel)) 0;
+  }
+
+  78%,
+  80% {
+    background-position: 0 0;
+  }
+
+  81%,
+  84% {
+    background-position: calc(-384 * var(--pixel)) 0;
+  }
+
+  85%,
+  92% {
+    background-position: 0 0;
+  }
+
+  93%,
+  95% {
+    background-position: calc(-192 * var(--pixel)) 0;
+  }
+
+  96%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes poke {
+  0% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(calc(-2 * var(--pixel)));
+  }
+
+  55% {
+    transform: translateY(0);
+  }
+
+  78% {
+    transform: translateY(calc(-1 * var(--pixel)));
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes spark {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(-6 * var(--pixel)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet,
+  .poke,
+  .spark {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px), (max-height: 720px) {
+  .anchor {
+    --pixel: 2px;
+    right: 8px;
+    bottom: 8px;
+  }
+}

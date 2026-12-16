@@ -316,6 +316,7 @@ Expected: video 不自动播放（可停在首帧）。
 | prefers-reduced-motion 不 autoPlay | Task 2 `matchMedia` |
 | 窄屏不撑破 | Task 2 less + Task 3 验收 |
 | 不抽播放器组件 / 不改 Hero | 全 plan 范围 |
+| 右下角桌宠不改视频行为 | 2026-12-14：`DeskPet` 独立于 `.media`，视频任务不改 |
 
 ---
 
