@@ -19,4 +19,5 @@ export const mainMenu: MenuItem[] = [
   { to: PATHS.home, label: '首页' },
   { to: PATHS.workbench, label: '工作台' },
   { to: PATHS.regexSettings, label: '正则设置' },
+  { to: PATHS.graphDemo, label: '关系图示例' },
 ];

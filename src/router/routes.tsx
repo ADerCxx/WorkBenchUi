@@ -22,6 +22,7 @@ const Home = lazy(() => import('@/pages/Home'));
 const RegexSettings = lazy(() => import('@/pages/RegexSettings'));
 const Workbench = lazy(() => import('@/pages/Workbench'));
 const BlankPlaceholder = lazy(() => import('@/pages/BlankPlaceholder'));
+const GraphDemo = lazy(() => import('@/pages/GraphDemo'));
 
 /**
  * 路由表。
@@ -92,6 +93,24 @@ const routes: RouteObject[] = [
             index: true,
             element: <BlankPlaceholder />,
             handle: { title: '占位页' } satisfies RouteMeta,
+          },
+          {
+            path: '*',
+            element: <NotFound />,
+            handle: { title: '页面不存在' } satisfies RouteMeta,
+          },
+        ],
+      },
+      {
+        path: PATHS.graphDemo,
+        element: <BlankLayout />,
+        errorElement: <RouteError />,
+        handle: { title: '关系图示例' } satisfies RouteMeta,
+        children: [
+          {
+            index: true,
+            element: <GraphDemo />,
+            handle: { title: '关系图示例' } satisfies RouteMeta,
           },
           {
             path: '*',

@@ -30,6 +30,7 @@
 | `/` | `MainLayout` | Home（index）、RegexSettings | 主站：Logo + 导航 + CTA |
 | `/workbench` | `BlankLayout` | Workbench（index） | 全屏工作台 |
 | `/blank` | `BlankLayout` | BlankPlaceholder（index） | 占位页 |
+| `/graph-demo` | `BlankLayout` | GraphDemo（index） | 关系图样式示例 |
 | `*`（根级） | — | NotFound | 安全网，理论上不可达 |
 
 > 工作台布局即 `BlankLayout`，无需额外的工作台专用布局。

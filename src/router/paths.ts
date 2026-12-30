@@ -13,6 +13,8 @@ export const PATHS = {
   workbench: '/workbench',
   /** 空白占位页 */
   blank: '/blank',
+  /** 关系图样式示例 */
+  graphDemo: '/graph-demo',
 } as const;
 
 /** 单个路径取值的联合类型 */

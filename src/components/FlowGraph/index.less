@@ -1,0 +1,122 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.title {
+  flex-shrink: 0;
+  margin: 0 0 12px;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f2f4f7;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--text);
+  background: #f2f4f7;
+  border-radius: 16px;
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid #e6ebf2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  color: var(--text-h);
+
+  :global(.react-flow__handle) {
+    width: 8px;
+    height: 8px;
+    border: 2px solid #fff;
+    background: #84caff;
+  }
+}
+
+.nodeActive {
+  border-color: #84caff;
+  box-shadow:
+    0 0 0 1px #84caff,
+    0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.nodeCurrent {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 12px 28px rgba(21, 112, 239, 0.16);
+}
+
+.nodeDimmed {
+  opacity: 0.62;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #fff;
+  font-family: var(--heading);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.body {
+  min-width: 0;
+  flex: 1;
+}
+
+.label {
+  overflow: hidden;
+  font-family: var(--heading);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.summary {
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.canvas :global(.react-flow__controls) {
+  overflow: hidden;
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}

@@ -388,6 +388,7 @@ git commit -m "feat: 首页改为 fabric 落地页 Hero 与空媒体区"
 - 2026-12-15：桌宠改为 `public/desk-pet/xiaozhi-sheet.png`（6 帧 576×96）。`DeskPet` 按 HTML 时间轴切帧，点击弹跳并冒火花。Hero、CTA、顶栏不改。
 - 2026-12-15：去掉桌宠呼吸位移（`.anchor` 不再做上下平移）。待机切帧和点击弹跳保留。
 - 2026-12-16：`public/desk-pet` 只留 `xiaozhi-sheet.png`。删除 `still.png`、`xiaozhi.png` 以及 `index.html`、`main.js`、`engine/` 等未接入首页的文件。
+- 2026-12-25：删除首页 `PixelBackdrop`、`pixel-art/`、背景参考图与工作目录。`Home` 不再挂背景层，`.page` 恢复 `background: var(--bg)`。`DeskPet` 小栀保留。
 ```
 
 - [x] **Step 2: 勾选本 plan 中已完成的 Task 1–3 步骤**

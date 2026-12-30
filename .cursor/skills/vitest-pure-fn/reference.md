@@ -51,6 +51,7 @@
 | `RelationGraph/parseGraphJson.ts` | `.../__tests__/parseGraphJson.test.ts` |
 | `RelationGraph/toFlowElements.ts` | `.../__tests__/toFlowElements.test.ts` |
 | `RelationGraph/matchWorkbenchPath.ts` | `.../__tests__/matchWorkbenchPath.test.ts` |
+| `src/components/FlowGraph/toFlowElements.ts` | `.../__tests__/toFlowElements.test.ts` |
 
 ### 待补测
 
