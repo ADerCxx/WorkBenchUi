@@ -15,4 +15,4 @@ alwaysApply: false
 5. 路径一律用 `PATHS` 常量，禁止 `<Link to="/xxx">` 字面量
 6. 每条叶子路由补 `handle: { title } satisfies RouteMeta`
 
-目录结构以 `module-file-layout` 为准；路由表写法以 `routing-react-router` 为准。
+目录结构以 `module-file-layout` 为准；路由表写法以 `routing-react-router` 为准；TS 写法以 `typescript-conventions` 为准。

@@ -132,7 +132,7 @@ function PageHeader() {
 ## 与 module-file-layout
 
 - 一模块一文件夹时，**有 UI 就配 `index.less`**（见该 skill「推荐结构」）。
-- 本 skill 管**怎么写样式**；目录/类型仍以 `module-file-layout` 为准。
+- 本 skill 管**怎么写样式**；目录以 `module-file-layout` 为准；TS 写法以 `typescript-conventions` 为准。
 
 ---
 

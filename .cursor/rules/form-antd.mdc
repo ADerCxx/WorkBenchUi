@@ -17,4 +17,4 @@ alwaysApply: false
 7. `Switch` 绑枚举用 `getValueProps` + `getValueFromEvent`；`Form.useForm<XxxForm>()` 不用实体类型
 8. 提交按钮必须有 `loading` / `confirmLoading`
 
-接口写法以 `api-request` 为准；目录结构以 `module-file-layout` 为准；本仓取值见 `.cursor/skills/form-antd/reference.md`。
+接口写法以 `api-request` 为准；目录结构以 `module-file-layout` 为准；TS 写法以 `typescript-conventions` 为准；本仓取值见 `.cursor/skills/form-antd/reference.md`。

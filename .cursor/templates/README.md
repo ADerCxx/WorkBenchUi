@@ -9,7 +9,7 @@
 | **Skill** | `.cursor/skills/<name>/SKILL.md` | 约定与 workflow；**直接随脚手架提供**，无需 kit |
 | **kit** | `.cursor/templates/<name>-kit/` | 配置文件、空索引表、占位文档等 **首次落盘** |
 
-**不需要 kit 的 Skill**：`api-request`、`module-file-layout`、`css-module-less` 等（无初始化落盘内容）。
+**不需要 kit 的 Skill**：`api-request`、`module-file-layout`、`css-module-less`、`typescript-conventions` 等（无初始化落盘内容）。
 
 **需要 kit 的示例**：
 

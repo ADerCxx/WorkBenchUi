@@ -9,7 +9,7 @@
 | React | 19.2.x |
 | 状态管理 | **zustand v5**（v5 要求 React 18+，本仓满足，无需 `use-sync-external-store` shim） |
 | 是否已安装 | ⚠️ 未安装，首次建 store 前执行 `yarn add zustand` |
-| TypeScript | 严格模式，`Type` 与 action 签名分离到 `types.ts` |
+| 类型落盘 | State 与 action 签名写在同目录 `types.ts` |
 
 ## 路径
 

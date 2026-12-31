@@ -2,16 +2,17 @@
 name: module-file-layout
 description: >-
   Use when 新建或重构组件/业务模块目录、编写 index.tsx 入口、types.ts 类型落盘、
-  type 与 interface 分工、把单文件组件拆成文件夹模块、新建或迁移自定义 React hook
+  把单文件组件拆成文件夹模块、新建或迁移自定义 React hook
   （src/hooks、useXxx）时。
 ---
 
-# 模块目录与类型落盘约定
+# 模块目录与文件落盘约定
 
 ## Overview
 
-约束 `src/**` 下**组件与业务模块如何摆放**、**自定义 hook 落盘**，以及 **`type` / `interface` 写在哪里**。  
-目标：一模块一文件夹，入口符合直觉，类型边界清晰。
+约束 `src/**` 下**组件与业务模块如何摆放**、**自定义 hook 落盘**，以及 **`types.ts` 何时建、放哪**。  
+目标：一模块一文件夹，入口符合直觉，公开类型有固定落盘位置。  
+类型关键字与导入导出写法见 **`typescript-conventions`**。
 
 **Violating the letter of the rules is violating the spirit of the rules.**
 
@@ -22,13 +23,14 @@ description: >-
 - 新建页面、组件、业务子模块（可独立成模块的部分）
 - 新建或迁移自定义 React hook（`useXxx`）
 - 把 `Foo.tsx` 单文件拆成 `Foo/` 文件夹
-- 新增 Props、领域模型、`export type`，或调整 `types.ts`
-- 不确定 `interface` 该留在业务文件还是进 `types.ts`
+- 新增对外类型，或调整 `types.ts` 是否建立
+- 不确定类型该留在业务文件还是进 `types.ts`
 
 **When NOT to use**
 
 - 仅改样式写法/内联迁 Less → 用 `css-module-less`（本 skill 不管 class 与 `style` 取舍）
 - 仅改 Markdown、配置文件
+- 仅选择 `type` / `interface`、写 `import type` → 用 `typescript-conventions`
 - 全局环境声明（`*.d.ts`）→ 不受本 skill 约束
 - 纯接口对接模板 → 用 `api-request`
 
@@ -101,14 +103,14 @@ components/FooBar/types.ts   # 需要时再建
 ```text
 src/hooks/useFoo/
 ├── index.ts    # hook 实现；对外类型从 types re-export
-└── types.ts    # 对外 export type（有则建）
+└── types.ts    # 对外类型（有则建）
 ```
 
 | 项 | 约定 |
 | --- | --- |
 | 目录 | `src/hooks/<hookName>/`，`hookName` 与导出函数同名（如 `useFoo`） |
 | 入口 | `index.ts`；不要 `src/hooks/useFoo.ts` 单文件堆放，也不要并列第二入口 |
-| 类型 | 对外 `export type` → 同目录 `types.ts`，入口 `export type { ... } from './types'` |
+| 类型 | 对外类型 → 同目录 `types.ts`，入口再导出公开类型 |
 | 引用 | `@/hooks/<hookName>`（别名以仓库为准） |
 
 ### 何时放组件旁 / 何时迁出
@@ -131,27 +133,26 @@ src/hooks/useFoo.ts
 
 ---
 
-## 核心约定：type 与 interface 放哪里
+## 核心约定：类型文件放哪里
 
 ### 一句话
 
-- **`export type`、对外 Props、领域模型、跨文件复用类型** → 模块内 **`types.ts`**
-- **仅当前业务/组件文件使用的 `interface`** → 可以写在该文件内部
-- 一旦 `interface` **被 export 或第二处引用** → 迁入 `types.ts`
+- **对外类型、领域模型、跨文件复用类型** → 模块内 **`types.ts`**
+- **仅当前业务/组件文件使用、且未导出的类型** → 可以写在该文件内部
+- 一旦类型 **被导出或第二处引用** → 迁入 `types.ts`
 
 ### 决策表
 
 | 场景 | 放置位置 |
 | --- | --- |
-| 联合类型、字面量联合、工具/交叉类型 | `types.ts` |
+| 联合、字面量联合、工具/交叉类型，且需对外或复用 | `types.ts` |
 | 对外 Props、领域模型、树节点等共享结构 | `types.ts` |
 | 仅本文件用的内部结构（含局部 Props） | 可留在 `index.tsx` / 业务 `.ts` |
 | 子模块类型多且独立 | `components/<Name>/types.ts` |
 
-### 导入与导出
+### 入口再导出
 
-- 纯类型引用使用 **`import type { ... }`**
-- 对外暴露的类型从入口 **re-export**：
+对外暴露的类型从入口再导出。导入导出语法见 **`typescript-conventions`**。
 
 ```typescript
 // ModuleName/index.tsx
@@ -174,15 +175,15 @@ export default Foo;
 
 ```typescript
 // ModuleName/types.ts
-export type TreeNode = {
+export interface TreeNode {
   key: string;
   title: string;
   isLeaf?: boolean;
   children?: TreeNode[];
-};
+}
 ```
 
-### ✅ 推荐：仅本文件用的 interface 留在组件内
+### ✅ 推荐：仅本文件用的类型留在组件内
 
 ```typescript
 // components/Foo/index.tsx
@@ -199,16 +200,16 @@ function Foo(/* ... */) {
 
 ```typescript
 // components/Foo/types.ts
-export type FooProps = {
+export interface FooProps {
   loading: boolean;
   // ...
-};
+}
 ```
 
 ### ❌ 避免
 
 ```typescript
-// index.tsx — 不要把 export type 写在入口/业务实现文件里
+// index.tsx — 不要把对外类型写在入口/业务实现文件里
 export type CardStatus = 'ok' | 'fail';
 ```
 
@@ -221,8 +222,8 @@ export interface SharedOptions { /* ... */ }
 
 ## 例外
 
-- **未命名、未 export 的内联对象类型**（函数参数旁）可留在实现处
-- **极小局部类型**（如补全 `useState`）可内联；出现 `export` 或第二处引用则抽到 `types.ts`
+- **未命名、未导出的内联对象类型**（函数参数旁）可留在实现处
+- **极小局部类型**（如补全 `useState`）可内联；出现导出或第二处引用则抽到 `types.ts`
 - **`*.d.ts` / 全局增强**不受本 skill 约束
 - **极薄包装组件**（无独立类型、无同级 helper）可暂保持单文件；一旦加类型或拆逻辑，再文件夹化
 
@@ -232,12 +233,13 @@ export interface SharedOptions { /* ... */ }
 
 - [ ] 是否一模块一文件夹，对外入口是否为 `index.tsx` / `index.ts`？
 - [ ] 可复用 hook 是否落在 `src/hooks/<hookName>/`，入口是否为 `index.ts`？
-- [ ] hook 对外类型是否在同目录 `types.ts` 并从入口 re-export？
-- [ ] 新增的 **`export type` / 对外 Props / 领域模型** 是否在模块 `types.ts`？
-- [ ] 仅单文件内部的 `interface` 才留在业务文件？
-- [ ] 跨文件复用或需 export 的 `interface` 是否已迁入 `types.ts`？
-- [ ] 类型引用是否使用 `import type`？公开类型是否从入口 re-export？
+- [ ] hook 对外类型是否在同目录 `types.ts` 并从入口再导出？
+- [ ] 新增的对外 Props / 领域模型是否在模块 `types.ts`？
+- [ ] 仅单文件内部且未导出的类型才留在业务文件？
+- [ ] 跨文件复用或需导出的类型是否已迁入 `types.ts`？
+- [ ] 公开类型是否从入口再导出？
 - [ ] 未为「好看」无谓搬迁稳定旧文件；膨胀或新建时才文件夹化？
 - [ ] 有 UI 的模块是否配备 `index.less`，且样式写法符合 `css-module-less`？
+- [ ] 类型关键字与 `import type` 是否符合 `typescript-conventions`？
 
 仓库内标杆路径见 [reference.md](reference.md)。

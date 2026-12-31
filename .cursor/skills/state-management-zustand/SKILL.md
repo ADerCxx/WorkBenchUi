@@ -74,7 +74,7 @@ src/stores/useWorkbenchStore/
 | 目录 | `src/stores/<storeName>/` |
 | 命名 | `useXxxStore`（**必须 `use` 开头**，否则 React Hooks lint 规则报错） |
 | 入口 | `index.ts`，导出 `useXxxStore` 与 `initialState` |
-| 类型 | State 与 action 签名写 `types.ts`，入口 `export type { XxxState } from './types'` |
+| 类型 | State 与 action 签名写 `types.ts`，入口再导出公开类型 |
 | 引用 | `@/stores/useXxxStore` |
 
 一个业务域一个 store，**禁止建"一个大 store 装全站"**。

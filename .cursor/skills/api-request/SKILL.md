@@ -62,7 +62,6 @@ NO 业务请求 WITHOUT 本 skill 模板 FIRST
 3. 默认 method 为 `POST`；非 POST 显式写 `method: 'GET' | 'PUT' | ...`
 4. 泛型：`request<ResponseStructure<T>>({ url, method, params })`
 5. 成功码用 `HttpStatus.Success`（**200**），禁止臆造 `code === 0`
-6. 状态码/枚举值用 `as const` 对象，**禁止 `enum`**（兼容 `erasableSyntaxOnly`）
 
 ## API 函数模板
 
@@ -117,7 +116,7 @@ const { data, loading, error, run } = useRequest(FooApi, { manual: true })
 |------|------|
 | 统一 `request` + `params` | 页面 `axios.post`、自建 client |
 | `src/apis/.../index.ts` | `src/api.ts` 大杂烩 |
-| `ResponseStructure` + `HttpStatus` | 局部 `interface` + `enum` / 魔法数 |
+| `ResponseStructure` + `HttpStatus` | 局部类型 + 魔法数 |
 | `useRequest` | 页面散落 setLoading |
 
 ## Common Mistakes
@@ -135,7 +134,7 @@ const { data, loading, error, run } = useRequest(FooApi, { manual: true })
 - 因暂无业务 API 示例而改用页面直调 axios
 - `import axios from 'axios'` 出现在 `apis` 或页面业务里
 - 新建第二个 axios 实例
-- `enum HttpCode` / `code === 0`
+- `code === 0`
 - API 与页面揉在同一文件「赶工版」
 - 为迁就仓内旧写法而改本 Skill 或另起例外规范
 
@@ -148,7 +147,6 @@ const { data, loading, error, run } = useRequest(FooApi, { manual: true })
 | 「页面直调最快」 | 复制本模板改 url/类型更快且一致 |
 | 「规范以后再补」 | 现在按模板写，避免后续返工 |
 | 「一个 api.ts 更省事」 | 以本 skill 目录约定为准 |
-| 「enum 更清晰」 | 必须 `as const` |
 | 「GET 套 request 过度」 | 统一入口，超时/baseURL 一处维护 |
 | 「ResponseStructure 过度设计」 | 公共类型再用一遍即可 |
 | 「错误处理以后加」 | 模板已含判码与网络异常 |

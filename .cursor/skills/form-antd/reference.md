@@ -36,7 +36,7 @@
 | 新增入参 | `XxxInsertParams` | `RegexRulesInsertParams` |
 | 修改入参 | `XxxUpdateParams`（`id` 必填，其余可选） | `RegexRulesUpdateParams` |
 | 实体 | `Xxx`（含 `id` / `createTime` 等只读字段） | `RegexRule` |
-| 枚举 | `as const` 对象 + `XxxCode` 联合类型 | `RegexRuleEnableStatus` |
+| 状态取值 | 与实体同文件的命名常量对象 + `XxxCode` 类型名 | `RegexRuleEnableStatus` |
 
 **禁止 `Form.useForm<RegexRule>()`**：实体含只读字段，会被 `setFieldsValue` 带进 store。
 
@@ -83,3 +83,4 @@
 | 标题层级、说明文字排版 | `typography` |
 | 校验器纯函数单测 | `vitest-pure-fn` |
 | 查询表单的数据来源与分页 | `api-request`（`useAntdTable` 属请求 hook） |
+| `type` / `interface`、`import type`、`as const` 写法 | `typescript-conventions` |

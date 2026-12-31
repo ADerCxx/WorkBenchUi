@@ -14,4 +14,4 @@ alwaysApply: false
 4. action 定义在 store 内，组件只触发；更新保持不可变
 5. 服务端取数归 `api-request`，store 只存结果，不承担缓存策略
 
-目录结构以 `module-file-layout` 为准；store 内部写法以 `state-management-zustand` 为准。
+目录结构以 `module-file-layout` 为准；store 内部写法以 `state-management-zustand` 为准；TS 写法以 `typescript-conventions` 为准。

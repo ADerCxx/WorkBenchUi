@@ -10,7 +10,7 @@
 | 路由库 | **react-router-dom v7.18.2** |
 | 路由形态 | 数据路由：`createBrowserRouter` + `<RouterProvider>` |
 | 是否已安装 | ✅ 已安装（项目初始即带） |
-| TypeScript | 严格模式；`handle` 用 `satisfies RouteMeta` 做类型收敛 |
+| 路由 handle | 必须符合 `RouteMeta` |
 
 ## 路径与别名
 

@@ -1,0 +1,17 @@
+---
+description: TypeScript 写法遵循 typescript-conventions skill；编辑 .ts/.tsx 时加载。
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# TypeScript 写法
+
+编辑 `src` 下 `.ts` / `.tsx` 时：
+
+1. **先读并遵守**项目 Skill：`.cursor/skills/typescript-conventions/SKILL.md`
+2. 纯类型导入导出带 `type`；禁止 `enum` 与 `any`
+3. 外部数据与 `catch` 先标 `unknown` 再收窄
+4. 对象字面量需校验且保留推断时用 `satisfies`；禁止无故 `as` 与 `as unknown as T`
+5. 对象形状用 `interface`；联合与派生类型用 `type`
+
+目录与 `types.ts` 落盘以 `module-file-layout` 为准；TS 写法以 `typescript-conventions` 为准。
