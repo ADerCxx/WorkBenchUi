@@ -25,7 +25,7 @@ description: >-
 - 跨层级/跨模块共享客户端状态（选中项、面板状态、向导步骤、编辑器当前上下文）
 - 新建 store、给 store 加 action、改 store 结构
 - 在组件里读取/订阅 store
-- store 内写异步流程（请求 + loading/error）
+- store 内写异步流程（请求状态与结果）
 - 持久化 preferences（主题、最近选择、草稿）
 - 给 store 写单元测试
 
@@ -85,16 +85,22 @@ src/stores/useWorkbenchStore/
 
 ```typescript
 // src/stores/useWorkbenchStore/types.ts
-export type AnalysisStatus = 'idle' | 'loading' | 'success' | 'error';
+// 请求状态与它依赖的数据收进一个判别联合：状态和数据同生同灭
+export type RulesState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; rules: string[] }
+  | { status: 'error'; message: string };
 
 export type WorkbenchState = {
   /* ---- 数据 ---- */
   rootName: string | null;
   selectedPath: string | null;
-  status: AnalysisStatus;
+  rules: RulesState;
   /* ---- action ---- */
   setRootName: (rootName: string | null) => void;
   select: (selectedPath: string | null) => void;
+  loadRules: () => Promise<void>;
   reset: () => void;
 };
 ```
@@ -104,12 +110,12 @@ export type WorkbenchState = {
 import { create } from 'zustand';
 import type { WorkbenchState } from './types';
 
-type WorkbenchData = Pick<WorkbenchState, 'rootName' | 'selectedPath' | 'status'>;
+type WorkbenchData = Pick<WorkbenchState, 'rootName' | 'selectedPath' | 'rules'>;
 
 export const initialState: WorkbenchData = {
   rootName: null,
   selectedPath: null,
-  status: 'idle',
+  rules: { status: 'idle' },
 };
 
 export const useWorkbenchStore = create<WorkbenchState>()((set) => ({
@@ -117,6 +123,15 @@ export const useWorkbenchStore = create<WorkbenchState>()((set) => ({
 
   setRootName: (rootName) => set({ rootName }),
   select: (selectedPath) => set({ selectedPath }),
+  loadRules: async () => {
+    set({ rules: { status: 'loading' } });
+    try {
+      const rules = await queryEnabledRegexRules();
+      set({ rules: { status: 'success', rules } });
+    } catch (err) {
+      set({ rules: { status: 'error', message: toMessage(err) } });
+    }
+  },
   reset: () => set(initialState),
 }));
 
@@ -132,6 +147,7 @@ export type { WorkbenchState } from './types';
 | 导出 `initialState` | 供单测与 `reset()` 复用，避免两处各写一份默认值 |
 | 更新用 `set({ ... })` | 合并语义；传 `true` 是**整体替换**（会把 action 抹掉，几乎不用） |
 | 不可变 | 数组/对象用 `set((s) => ({ list: [...s.list, item] }))`，禁止 `push`/直接改字段 |
+| 请求状态用判别联合子对象 | 状态与其数据绑在一起，每次 `set` **整支替换**；禁止把 `status`、`error`、数据平铺在顶层。类型写法见 `typescript-conventions`「类型建模」 |
 
 ---
 
@@ -183,23 +199,27 @@ useWorkbenchStore.getState().reset();
 
 ## 异步 action
 
-取数逻辑放 store action 内，**组件只负责触发**；调用 `src/apis` 层，不在 store 里写 `fetch`。
+取数逻辑放 store action 内，**组件只负责触发**；调用 `src/apis` 层，不在 store 里写 `fetch`。action 写法见「标准骨架」中的 `loadRules`。
+
+组件侧订阅整个子对象，按判别字段分支；分支内直接取用该支的数据，不再判空。
 
 ```typescript
-loadRules: async () => {
-  set({ status: 'loading', error: null });
-  try {
-    const rules = await queryEnabledRegexRules();
-    set({ rules, status: 'success' });
-  } catch (err) {
-    set({ status: 'error', error: toMessage(err) });
-  }
-},
+const rules = useWorkbenchStore((s) => s.rules);
+
+switch (rules.status) {
+  case 'success':
+    return <List items={rules.rules} />;
+  case 'error':
+    return <Alert message={rules.message} />;
+  default:
+    return <Spin />;
+}
 ```
 
 | 规则 | 说明 |
 | --- | --- |
-| status 三态必留 | `idle / loading / success` + `error`，组件据此渲染，禁止用布尔 `isLoading` 拼多个 |
+| 状态与数据绑定 | `status`、`error`、数据平铺在顶层时，能写出「成功却带着错误」这类非法组合；收进判别联合子对象后写不出来 |
+| 整支替换 | 每次 `set({ rules: { status: ..., ... } })` 换掉整个子对象；禁止只改 `status`，否则上一状态的数据残留 |
 | 错误收敛 | 只存可展示的 message，不存完整 Error 对象 |
 | 竞态 | 快速切换场景（连续点、参数变化）加序号/标记，丢弃过期响应，避免旧结果覆盖新状态 |
 | 与 `api-request` 边界 | store 存**结果**；请求封装、成功码判定、类型契约归 `api-request` |
@@ -264,6 +284,8 @@ it('select 更新选中路径', () => {
 | 存 DOM 节点 / ref / 函数 | 不可序列化、内存泄漏 | 只存可序列化数据 |
 | store 之间互相 import 调用 | 循环依赖 | 上层用 hook/组件编排，或提升到公共 store |
 | 派生值落地成字段 | 双源不一致 | 选择器 / `useMemo` 现算 |
+| `status`、`error`、数据平铺在顶层 | 能写出「成功却带着错误」 | 状态与数据收进判别联合子对象 |
+| 异步时只改 `status` 不换整支 | 上一状态的数据残留 | `set({ rules: { status: 'loading' } })` |
 | `setState(x, true)` 整体替换 | action 被抹掉 | 默认 merge |
 
 ---
@@ -276,7 +298,7 @@ it('select 更新选中路径', () => {
 - [ ] action 是否都定义在 store 内，组件里没有散落的 `setState`？
 - [ ] 更新是否不可变（无 `push`/直接改字段）？
 - [ ] 组件订阅是否用的原子选择器？多值是否包了 `useShallow`？
-- [ ] 异步 action 是否有 status 三态 + 错误收敛 + 竞态处理？
+- [ ] 异步状态是否用判别联合子对象，且每次 `set` 整支替换？是否有错误收敛与竞态处理？
 - [ ] 是否有派生值被存成字段（双源）？
 - [ ] 单测是否用 `setState(initialState)`（merge）重置，且覆盖了 action 与 reset？
 
